@@ -31,6 +31,6 @@ jobs:
         working-directory: graphflow
         run: npm ci
 
-      - name: Run GraphFlow
+           - name: Run GraphFlow
         working-directory: graphflow
-        run: npm run cli -- impact ../main...HEAD
+        run: npm run cli -- impact
