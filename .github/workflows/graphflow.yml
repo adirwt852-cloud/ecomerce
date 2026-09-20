@@ -22,7 +22,7 @@ jobs:
           node-version: "20"
 
       - name: Install dependencies
-        run: npm ci
+        run: run: npm ci --legacy-peer-deps
 
       - name: Run GraphFlow
         run: npx graphflow impact origin/main...HEAD
