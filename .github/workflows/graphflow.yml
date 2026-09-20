@@ -27,10 +27,11 @@ jobs:
         run: npm ci --legacy-peer-deps
 
       - name: Clone GraphFlow
-  run: git clone https://github.com/adirwt852-cloud/aditya.git graphflow
+        run: git clone https://github.com/adirwt852-cloud/aditya.git graphflow
+
       - name: Install GraphFlow Dependencies
         working-directory: graphflow
-        run: run: npm install
+        run: npm install
 
       - name: Run GraphFlow
         working-directory: graphflow
