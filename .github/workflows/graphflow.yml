@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Ecommerce
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -22,7 +22,15 @@ jobs:
           node-version: "20"
 
       - name: Install dependencies
-        run: run: npm ci --legacy-peer-deps
+        run: npm ci --legacy-peer-deps
+
+      - name: Clone GraphFlow
+        run: git clone https://github.com/adirwt852-cloud/GraphFlow.git graphflow
+
+      - name: Install GraphFlow dependencies
+        working-directory: graphflow
+        run: npm ci
 
       - name: Run GraphFlow
-        run: npx graphflow impact origin/main...HEAD
+        working-directory: graphflow
+        run: npm run cli -- impact ../main...HEAD
