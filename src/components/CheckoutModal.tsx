@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { X, CheckCircle2, Loader2, CreditCard, ShieldCheck, ArrowRight } from 'lucide-react';
 import { CartItem, Order, OrderCustomer } from '../types.ts';
 
-interface CheckoutModalProps {
+interface CheckoutModelprops {
   isOpen: boolean;
   onClose: () => void;
   items: CartItem[];
@@ -13,7 +13,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   isOpen,
   onClose,
   items,
-  onOrderCompleted,
+  onOrderComplere,
 }) => {
   const [customer, setCustomer] = useState<OrderCustomer>({
     name: 'Alex Johnson',

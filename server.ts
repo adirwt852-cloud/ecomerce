@@ -3,7 +3,7 @@ import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import { Database } from './server/db.ts';
 
-async function startServer() {
+async function startServerr() {
   const app = express();
   const PORT = 3000;
 
