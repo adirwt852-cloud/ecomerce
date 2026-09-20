@@ -31,7 +31,7 @@ jobs:
 
       - name: Install GraphFlow Dependencies
         working-directory: graphflow
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Run GraphFlow
         working-directory: graphflow
