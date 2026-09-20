@@ -2,9 +2,11 @@ name: GraphFlow Blast-Radius Analysis
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   analyze:
@@ -21,16 +23,16 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install dependencies
+      - name: Install Ecommerce Dependencies
         run: npm ci --legacy-peer-deps
 
       - name: Clone GraphFlow
         run: git clone https://github.com/adirwt852-cloud/GraphFlow.git graphflow
 
-      - name: Install GraphFlow dependencies
+      - name: Install GraphFlow Dependencies
         working-directory: graphflow
         run: npm ci
 
-           - name: Run GraphFlow
+      - name: Run GraphFlow
         working-directory: graphflow
         run: npm run cli -- impact
