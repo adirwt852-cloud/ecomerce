@@ -1,0 +1,25 @@
+{
+  "frontend": "./src",
+  "backend": ".",
+  "apiBasePath": "/api",
+  "apiWrapper": "api",
+  "ignore": [
+    "node_modules",
+    ".git",
+    "dist",
+    "build",
+    "coverage"
+  ],
+  "databasePatterns": [
+    "find",
+    "findOne",
+    "findById",
+    "create",
+    "update",
+    "updateOne",
+    "delete",
+    "deleteOne",
+    "query",
+    "raw"
+  ]
+}
