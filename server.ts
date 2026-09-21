@@ -20,7 +20,8 @@ async function startServerr() {
       const category = req.query.category as string | undefined;
       const search = req.query.search as string | undefined;
       const sort = req.query.sort as string | undefined;
-      const products = Database.getProducts(category, search, sort);
+      // @ts-ignore
+const products = Database.getNonExistingMethod(); // ❌ Method connection broken
       res.json(products);
     } catch (err: any) {
       res.status(500).json({ error: err.message || 'Failed to fetch products' });
