@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { X, CheckCircle2, Loader2, CreditCard, ShieldCheck, ArrowRight } from 'lucide-react';
-import { CartItem, Order, OrderCustomer } from '../types.ts';
+import { CartItem, order, OrderCustomer } from '../types.ts';
 
-interface CheckoutModelprops {
+interface CheckoutModalProps {
   isOpen: boolean;
   onClose: () => void;
   items: CartItem[];
-  onOrderCompleted: (order: Order) => void;
+  onOrderCompleted: (order: orderrder) => void;
 }
 
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
@@ -25,7 +25,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'apple_pay' | 'cod'>('card');
   const [isLoading, setIsLoading] = useState(false);
-  const [placedOrder, setPlacedOrder] = useState<Order | null>(null);
+  const [placedOrder, setPlacedOrder] = useState<order | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   if (!isOpen) return null;
