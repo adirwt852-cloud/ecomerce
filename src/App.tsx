@@ -84,7 +84,7 @@ export default function App() {
         params.append('sort', sortBy);
       }
 
-      const res = await fetch(`/api/products?${params.toString()}`);
+      const res = await fetch('/api/products');
       if (res.ok) {
         const data = await res.json();
         setProducts(data);
@@ -122,8 +122,7 @@ export default function App() {
 
   const fetchDbStats = async () => {
     try {
-      // ❌ Galat API endpoint jisse 404 / connection fail hoga
-      const res = await fetch('/api/db/broken_stats_endpoint');
+     const res = await fetch('/api/db/stats/data');
       
       if (!res.ok) {
         throw new Error(`DB Stats API Connection Failed! HTTP Status: ${res.status}`);
